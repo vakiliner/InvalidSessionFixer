@@ -1,0 +1,53 @@
+plugins {
+	id 'dev.architectury.loom' version "${loom_version}" apply false
+}
+
+var core = project(':core')
+var fabric = findProject(':fabric')
+var forge = findProject(':forge')
+
+allprojects {
+	apply plugin: 'java'
+
+	java.toolchain.languageVersion = JavaLanguageVersion.of(8)
+
+	var replaceProperties = [
+		version: project.version,
+		license: project.license,
+	]
+
+	processResources {
+		inputs.properties replaceProperties
+	}
+
+	processTestResources {
+		inputs.properties replaceProperties
+	}
+
+	tasks.withType(JavaCompile).configureEach {
+		options.encoding = 'UTF-8'
+	}
+}
+
+jar {
+	evaluationDependsOn(core.getName())
+	if (fabric != null) evaluationDependsOn(fabric.getName())
+	if (forge != null) evaluationDependsOn(forge.getName())
+
+	var coreJar = core.tasks.getByName('jar')
+	var fabricJar = fabric != null ? fabric.tasks.getByName('jar') : null
+	var fabricRemapJar = fabric != null ? fabric.tasks.getByName('remapJar') : null
+	var forgeJar = forge != null ? forge.tasks.getByName('jar') : null
+	var forgeRemapJar = forge != null ? forge.tasks.getByName('remapJar') : null
+
+	from 'LICENSE'
+	from(zipTree(coreJar.archiveFile))
+	if (fabricRemapJar != null) from(zipTree(fabricRemapJar.archiveFile))
+	if (forgeRemapJar != null) from(zipTree(forgeRemapJar.archiveFile))
+
+	manifest {
+		from coreJar.manifest
+		if (fabricJar != null) from fabricJar.manifest
+		if (forgeJar != null) from forgeJar.manifest
+	}
+}

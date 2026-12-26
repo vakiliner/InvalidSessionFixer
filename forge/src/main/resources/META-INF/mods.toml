@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[32,)"
+license="${license}"
+issueTrackerURL="https://github.com/vakiliner/InvalidSessionFixer/issues"
+
+[[mods]]
+	modId="invalidsessionfixer"
+	version="${version}"
+	displayName="Invalid Session Fixer"
+	authors="VAKiliner"

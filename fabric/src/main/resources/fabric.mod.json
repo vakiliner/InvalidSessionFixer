@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "invalidsessionfixer",
+	"version": "${version}",
+	"environment": "client",
+	"mixins": [
+		"mixins.invalidsessionfixer.fabric.json"
+	],
+	"recommends": {
+		"minecraft": "~1.16"
+	},
+	"name": "Invalid Session Fixer",
+	"contact": {
+		"homepage": "https://github.com/vakiliner/InvalidSessionFixer",
+		"issues": "https://github.com/vakiliner/InvalidSessionFixer/issues",
+		"sources": "https://github.com/vakiliner/InvalidSessionFixer"
+	},
+	"authors": [
+		"VAKiliner"
+	],
+	"license": "${license}",
+	"icon": "pack.png",
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.discord": "https://discord.gg/rsDWHrHbEr",
+				"modmenu.youtube": "https://youtube.com/channel/UCrJCX5gqOkVwH-Qq9HYyoxg"
+			}
+		}
+	}
+}

@@ -1,0 +1,28 @@
+plugins {
+	id 'dev.architectury.loom'
+}
+
+dependencies {
+	implementation project(':core')
+	minecraft "net.minecraft:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}
+
+loom {
+	runs {
+		remove server
+	}
+}
+
+processResources {
+	filesMatching('fabric.mod.json') {
+		expand inputs.properties
+	}
+}
+
+processTestResources {
+	filesMatching('fabric.mod.json') {
+		expand inputs.properties
+	}
+}
