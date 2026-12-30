@@ -19,7 +19,6 @@
 		"VAKiliner"
 	],
 	"license": "${license}",
-	"icon": "pack.png",
 	"custom": {
 		"modmenu": {
 			"links": {

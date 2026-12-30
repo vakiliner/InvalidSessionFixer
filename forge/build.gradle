@@ -24,9 +24,3 @@ processResources {
 		expand inputs.properties
 	}
 }
-
-processTestResources {
-	filesMatching('META-INF/mods.toml') {
-		expand inputs.properties
-	}
-}
